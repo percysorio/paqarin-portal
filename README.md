@@ -1,2 +1,2 @@
-# paqarin-porta
+# paqarin-portal
 Portal paqarin.ai
