@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoML Studio: ¿puede confiar en sus datos y en sus modelos de IA? | Paqarin</title>
+<meta name="description" content="Revisamos con evidencia si sus datos sirven para lo que quiere predecir y si un modelo de IA merece usarse en decisiones reales. Informe en español. Piloto gratuito.">
+<link rel="canonical" href="https://paqarin.ai/automl/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Paqarin">
+<meta property="og:url" content="https://paqarin.ai/automl/">
+<meta property="og:title" content="AutoML Studio: ¿puede confiar en sus datos y en sus modelos de IA?">
+<meta property="og:description" content="Revisamos con evidencia si sus datos sirven para lo que quiere predecir y si un modelo de IA merece usarse en decisiones reales. Informe en español. Piloto gratuito.">
+<meta property="og:image" content="https://paqarin.ai/assets/img/paqarin-simbolo.png">
+<meta name="theme-color" content="#060A18">
+<link rel="icon" type="image/png" href="/assets/img/paqarin-simbolo.png">
+<link rel="preload" href="/assets/fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fuentes/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url('/assets/fuentes/inter-latin.woff2') format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500 700;font-display:swap;src:url('/assets/fuentes/space-grotesk-latin.woff2') format('woff2')}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#060A18;color:#EEF1FA;font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;margin:0;letter-spacing:-0.02em}
+p{margin:0}
+a{color:#7FA6FF}a:hover{color:#B3CAFF}
+:focus-visible{outline:2px solid #7FA6FF;outline-offset:3px;border-radius:6px}
+
+.contenedor{max-width:1280px;margin:0 auto;padding:0 32px}
+.seccion{border-bottom:1px solid #1A2247}
+.antetitulo{font-size:13px;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:#C5CCE4}
+.boton{display:inline-block;font-weight:600;font-size:16px;padding:15px 26px;border-radius:10px;text-decoration:none;text-align:center}
+.boton-principal{background:#2F6BFF;color:#FFFFFF}
+.boton-principal:hover{background:#4F86FF;color:#FFFFFF}
+.boton-secundario{color:#EEF1FA;font-weight:500;padding:14px 24px;border:1px solid #8C97C2;background:rgba(6,10,24,0.4)}
+.boton-secundario:hover{color:#FFFFFF;border-color:#EEF1FA}
+
+/* Portada */
+.portada{position:relative;background:#060A18 url('/assets/img/fondo-anillo.jpg') center 40%/cover no-repeat}
+.portada::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,10,24,0.94) 0%,rgba(6,10,24,0.78) 50%,rgba(6,10,24,0.55) 100%)}
+.portada>*{position:relative}
+nav{padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marca img{display:block;width:auto}
+.menu{display:flex;flex-wrap:wrap;gap:28px;font-size:15px}
+.menu a{color:#DDE2F2;text-decoration:none}
+.menu a:hover{color:#FFFFFF}
+nav .boton{font-size:15px;padding:12px 22px}
+.portada-texto{max-width:880px;padding:72px 0 96px}
+.producto{display:inline-flex;align-items:center;gap:10px;color:#C5CCE4}
+.producto svg{flex:none}
+h1{margin-top:18px;font-size:60px;line-height:1.05;letter-spacing:-0.03em;font-weight:700}
+h1 span{color:#4F86FF}
+.portada-texto>p.bajada{margin-top:22px;font-size:19px;line-height:1.6;color:#DDE2F2;max-width:680px}
+.portada-texto .boton{margin-top:30px}
+
+/* Servicios */
+.servicios{background:#070C1E}
+.bloque{padding-top:72px;padding-bottom:72px}
+h2{font-size:40px;line-height:1.1;margin-top:12px}
+.rejilla-3{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tarjeta{background:#0E1430;border:1px solid #1F2850;border-radius:16px;padding:26px 26px 28px}
+.servicio{border-top:3px solid var(--color)}
+.servicio .nombre{font-size:13px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--color)}
+.servicio h3{margin-top:12px;font-size:22px;line-height:1.25}
+.servicio p{margin-top:12px;font-size:15px;color:#A7B0CF}
+
+/* Ejemplo de informe */
+.ejemplo{background:#060A18}
+.ejemplo-cabecera{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between}
+.ejemplo-cabecera .fuente{font-size:15px;color:#A7B0CF;max-width:440px}
+.cifra .numero{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:48px;line-height:1.05;letter-spacing:-0.02em;color:#4F86FF}
+.cifra .numero small{font-size:28px;color:#7FA6FF}
+.cifra p{margin-top:10px;font-size:16px;color:#DDE2F2}
+.debil{border-color:#8A6328;background:linear-gradient(180deg,rgba(245,180,75,0.10),rgba(14,20,48,1) 70%)}
+.debil .numero{color:#F5B44B;font-size:34px}
+.debil p{color:#DDE2F2}
+.debil strong{color:#FFFFFF}
+
+/* Cómo trabajamos y cuidado de datos */
+.proceso{background:#070C1E}
+.dos-columnas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
+.dos-columnas h2{font-size:32px}
+.pasos{list-style:none;margin:28px 0 0;padding:0;counter-reset:paso}
+.pasos li{counter-increment:paso;position:relative;padding:4px 0 18px 56px;font-size:16px;color:#DDE2F2}
+.pasos li::before{content:counter(paso);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;border:1.5px solid #4F86FF;color:#7FA6FF;font-family:'Space Grotesk',sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cuidados{list-style:none;margin:28px 0 0;padding:0}
+.cuidados li{position:relative;padding:4px 0 18px 46px;font-size:16px;color:#DDE2F2}
+.cuidados li svg{position:absolute;left:0;top:2px}
+
+/* Piloto */
+.piloto{position:relative;background:#060A18 url('/assets/img/fondo-montana.jpg') center 45%/cover no-repeat}
+.piloto::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,10,24,0.92) 0%,rgba(6,10,24,0.65) 55%,rgba(6,10,24,0.8) 100%)}
+.piloto>*{position:relative}
+.piloto .bloque{padding-top:88px;padding-bottom:88px}
+.piloto p.texto{margin-top:14px;font-size:18px;color:#DDE2F2;max-width:620px}
+.acciones{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px}
+.correo{margin-top:16px;font-size:14px;color:#A7B0CF}
+
+/* Pie */
+footer{background:#060A18}
+.pie{padding:28px 32px;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;font-size:14px;color:#A7B0CF}
+.pie .nota{flex:1 1 420px;max-width:640px}
+.pie a{color:#C5CCE4;text-decoration:none}
+.pie a:hover{color:#FFFFFF}
+
+@media (max-width:960px){
+  .menu{display:none}
+  h1{font-size:44px}
+  h2{font-size:32px}
+  .rejilla-3{grid-template-columns:1fr}
+  .dos-columnas{grid-template-columns:1fr;gap:40px}
+  .bloque{padding-top:56px;padding-bottom:56px}
+}
+@media (max-width:560px){
+  .contenedor{padding-left:20px;padding-right:20px}
+  .pie{padding:24px 20px}
+  nav .boton{padding:10px 14px;font-size:14px}
+  .marca img.simbolo{height:34px!important}
+  .marca img.nombre{height:21px!important}
+  .portada-texto{padding:40px 0 64px}
+  h1{font-size:34px}
+  .portada-texto>p.bajada{font-size:17px}
+  h2,.dos-columnas h2{font-size:28px}
+  .cifra .numero{font-size:42px}
+  .acciones .boton{width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="portada seccion">
+  <div class="contenedor">
+    <nav aria-label="Principal">
+      <a class="marca" href="/" aria-label="Paqarin, ir al inicio">
+        <img class="simbolo" src="/assets/img/paqarin-simbolo.png" alt="" style="height:42px">
+        <img class="nombre" src="/assets/img/paqarin-nombre.png" alt="paqarin" style="height:26px">
+      </a>
+      <div class="menu">
+        <a href="#servicios">Servicios</a>
+        <a href="#ejemplo">Ejemplo de informe</a>
+        <a href="#como-trabajamos">Cómo trabajamos</a>
+        <a href="#sus-datos">Sus datos</a>
+      </div>
+      <a class="boton boton-principal" href="#piloto">Solicitar acceso</a>
+    </nav>
+
+    <div class="portada-texto">
+      <p class="antetitulo producto">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 7.5l4 2.3v4.4l-4 2.3-4-2.3V9.8z"/></svg>
+        AutoML Studio
+      </p>
+      <h1>¿Puede confiar en sus datos y en sus <span>modelos de IA</span>?</h1>
+      <p class="bajada">Revisamos con evidencia si sus datos sirven para lo que quiere predecir y si un modelo merece usarse en decisiones reales. Le entregamos un informe en español que todo gerente entiende: qué está bien, qué preocupa y qué hacer.</p>
+      <a class="boton boton-principal" href="#piloto">Solicitar un piloto gratuito →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="servicios" class="servicios seccion" aria-labelledby="titulo-servicios">
+  <div class="contenedor bloque">
+    <p class="antetitulo">Servicios</p>
+    <h2 id="titulo-servicios">Tres servicios, un mismo rigor</h2>
+    <div class="rejilla-3">
+      <article class="tarjeta servicio" style="--color:#34D399">
+        <p class="nombre">Datos</p>
+        <h3>«¿Mis datos sirven para este objetivo?»</h3>
+        <p>Usted trae sus datos y lo que quiere predecir. Recibe un diagnóstico con semáforo, los datos limpios con la receta para repetir la limpieza y la lista de lo que debe decidir.</p>
+      </article>
+      <article class="tarjeta servicio" style="--color:#4F86FF">
+        <p class="nombre">Crear</p>
+        <h3>«Hágame un modelo en el que pueda confiar»</h3>
+        <p>Construimos y comparamos modelos con sus datos. Recibe el modelo evaluado, su nivel de confianza, lo que limita su uso y un paquete listo para ponerlo a funcionar.</p>
+      </article>
+      <article class="tarjeta servicio" style="--color:#F5B44B">
+        <p class="nombre">Validar</p>
+        <h3>«¿Puedo confiar en el modelo que ya uso?»</h3>
+        <p>Sin entregarnos su modelo: solo sus predicciones y los resultados reales. Recibe cuánto detecta y acierta, en qué grupos falla, un umbral sugerido y lo que falta comprobar.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="ejemplo" class="ejemplo seccion" aria-labelledby="titulo-ejemplo">
+  <div class="contenedor bloque">
+    <div class="ejemplo-cabecera">
+      <div>
+        <p class="antetitulo">Informe</p>
+        <h2 id="titulo-ejemplo">Así se ve un informe</h2>
+      </div>
+      <p class="fuente">Ejemplo con datos públicos de mantenimiento de máquinas (AI4I 2020).</p>
+    </div>
+    <div class="rejilla-3">
+      <div class="tarjeta cifra">
+        <p class="numero">71 <small>de 100</small></p>
+        <p>fallas que el modelo detecta</p>
+      </div>
+      <div class="tarjeta cifra">
+        <p class="numero">89 <small>de 100</small></p>
+        <p>cuando dice “falla”, acierta: la máquina realmente iba a fallar</p>
+      </div>
+      <div class="tarjeta cifra debil">
+        <p class="numero">Su punto débil</p>
+        <p>Con la pieza de corte más desgastada detecta solo 54 de cada 100 fallas; en el resto, 87. <strong>El informe lo señala y propone cómo corregirlo.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proceso seccion">
+  <div class="contenedor bloque dos-columnas">
+    <div id="como-trabajamos">
+      <p class="antetitulo">Proceso</p>
+      <h2>Cómo trabajamos</h2>
+      <ol class="pasos">
+        <li>Firmamos un acuerdo de confidencialidad.</li>
+        <li>Usted llena una ficha corta y nos envía el archivo, sin nombres ni documentos de identidad.</li>
+        <li>Recibe el informe en el plazo que le confirmamos tras revisar sus datos.</li>
+        <li>Lo revisamos juntos en 30 minutos.</li>
+      </ol>
+    </div>
+    <div id="sus-datos">
+      <p class="antetitulo">Confidencialidad</p>
+      <h2>Cuidamos sus datos</h2>
+      <ul class="cuidados">
+        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><path d="M3 3l18 18"/></svg>El análisis corre sin conexión a internet.</li>
+        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8 3.5v5.5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Cada archivo queda identificado con una huella que prueba que nadie lo alteró.</li>
+        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Al terminar, borramos sus datos y le entregamos un comprobante.</li>
+        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>El informe nunca muestra filas ni datos personales.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="piloto" class="piloto" aria-labelledby="titulo-piloto">
+  <div class="contenedor bloque">
+    <p class="antetitulo">Empecemos</p>
+    <h2 id="titulo-piloto">Piloto gratuito: solicite acceso</h2>
+    <p class="texto">Cuéntenos qué quiere predecir. Revisamos su caso y le damos acceso a un diagnóstico sin costo.</p>
+    <div class="acciones">
+      <a class="boton boton-principal" href="mailto:ventas@paqarin.ai?subject=Solicitud%20de%20acceso%20al%20piloto%20de%20AutoML%20Studio&amp;body=Hola%2C%20quisiera%20solicitar%20acceso%20al%20piloto%20de%20AutoML%20Studio.%0D%0A%0D%0A1.%20%C2%BFCu%C3%A1l%20es%20su%20empresa%3F%0D%0A%0D%0A%0D%0A2.%20%C2%BFQu%C3%A9%20quiere%20predecir%3F%0D%0A%0D%0A%0D%0A3.%20%C2%BFQu%C3%A9%20datos%20tiene%3F%20%28qu%C3%A9%20registran%2C%20cu%C3%A1ntas%20filas%20aproximadamente%20y%20de%20qu%C3%A9%20periodo%29%0D%0A%0D%0A%0D%0APor%20favor%2C%20no%20adjunte%20datos%20todav%C3%ADa%3A%20primero%20firmamos%20un%20acuerdo%20de%20confidencialidad.%0D%0A">Solicitar acceso →</a>
+      <a class="boton boton-secundario" href="/automl/presentacion-automl-studio.pdf" download>Descargar presentación (PDF)</a>
+    </div>
+    <p class="correo">O escríbanos a <a href="mailto:ventas@paqarin.ai">ventas@paqarin.ai</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="contenedor pie">
+    <a class="marca" href="/" aria-label="Paqarin, ir al inicio">
+      <img class="simbolo" src="/assets/img/paqarin-simbolo.png" alt="" style="height:34px">
+      <img class="nombre" src="/assets/img/paqarin-nombre.png" alt="paqarin" style="height:21px">
+    </a>
+    <p class="nota">Los informes resumen pruebas con datos históricos: no garantizan resultados futuros ni son una certificación.</p>
+    <span>© 2026 Paqarin</span>
+  </div>
+</footer>
+
+</body>
+</html>
