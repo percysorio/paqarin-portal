@@ -1,0 +1,107 @@
+WEBVTT
+
+00:01.100 --> 00:05.500
+Hoy muchas decisiones se toman con datos
+y con inteligencia artificial:
+
+00:06.400 --> 00:08.100
+a quién dar un crédito bancario,
+
+00:08.200 --> 00:09.700
+qué máquina revisar primero
+
+00:09.750 --> 00:11.200
+o cuántos insumos comprar.
+
+00:12.100 --> 00:14.700
+Pero hay una pregunta que muchas veces
+queda sin respuesta:
+
+00:14.800 --> 00:17.000
+¿podemos confiar en esa predicción?
+
+00:18.200 --> 00:21.800
+Un modelo puede verse excelente en las pruebas
+y fallar en la vida real.
+
+00:22.200 --> 00:25.000
+A veces los datos están repetidos o incompletos.
+
+00:25.400 --> 00:29.900
+Otras veces, el modelo hizo trampa sin querer:
+tenía la respuesta escondida en los datos.
+
+00:30.500 --> 00:32.800
+Para eso existe AutoML Studio,
+
+00:32.900 --> 00:37.900
+una plataforma que te ayuda a preparar tus datos,
+comprobar tus modelos y crear nuevos,
+
+00:38.500 --> 00:40.600
+con evidencia clara para decidir.
+
+00:41.500 --> 00:46.900
+Tiene tres servicios: verificación de los datasets,
+validación y creación.
+
+00:47.700 --> 00:50.700
+La verificación del dataset revisa tu archivo,
+
+00:51.200 --> 00:56.600
+por ejemplo, una tabla en formato Excel,
+CSV o Parquet.
+
+00:57.300 --> 01:00.700
+Te dice qué problemas tiene, cuánto importan
+y cómo corregirlos.
+
+01:01.200 --> 01:04.800
+Tú decides qué cambios aceptar
+y recibes una versión limpia.
+
+01:06.300 --> 01:09.538
+La parte de validación es para cuando
+ya tienes un modelo.
+
+01:10.138 --> 01:15.238
+Lo pone a prueba y le asigna un nivel de confianza,
+desde «No apto»
+
+01:15.288 --> 01:17.538
+hasta «Listo para producción»,
+y te explica el porqué.
+
+01:18.638 --> 01:21.938
+El módulo de crear construye un modelo
+a partir de tus datos.
+
+01:22.538 --> 01:27.938
+Compara varias alternativas y te recomienda una,
+con evidencia de cómo funcionó.
+
+01:28.638 --> 01:31.838
+Cada informe lo revisa un especialista en IA
+antes de que llegue a ti.
+
+01:32.338 --> 01:38.038
+Además, los datos de cada empresa se mantienen separados
+y las acciones importantes quedan registradas.
+
+01:38.538 --> 01:42.238
+Con AutoML Studio sabes
+qué tan buenos son tus datos,
+
+01:42.638 --> 01:45.838
+cuánto puedes confiar en tu modelo
+y qué hacer para mejorarlo.
+
+01:46.438 --> 01:48.888
+No decidas a ciegas:
+decide con evidencia.
+
+01:48.938 --> 01:51.938
+Escríbenos y empieza con tu primer análisis.
+
+01:52.038 --> 01:54.538
+AutoML Studio, de Paqarin.

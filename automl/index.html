@@ -55,7 +55,11 @@ nav .boton{font-size:15px;padding:12px 22px}
 h1{margin-top:18px;font-size:60px;line-height:1.05;letter-spacing:-0.03em;font-weight:700}
 h1 span{color:#4F86FF}
 .portada-texto>p.bajada{margin-top:22px;font-size:19px;line-height:1.6;color:#DDE2F2;max-width:680px}
-.portada-texto .boton{margin-top:30px}
+.portada-texto .acciones{margin-top:30px}
+
+/* Video */
+.video{background:#060A18}
+.video video{display:block;width:100%;max-width:1040px;height:auto;aspect-ratio:16/9;margin-top:36px;border-radius:16px;border:1px solid #1F2850;background:#040818}
 
 /* Servicios */
 .servicios{background:#070C1E}
@@ -141,6 +145,7 @@ footer{background:#060A18}
         <img class="nombre" src="/assets/img/paqarin-nombre.png" alt="paqarin" style="height:26px">
       </a>
       <div class="menu">
+        <a href="#video">Video</a>
         <a href="#servicios">Servicios</a>
         <a href="#ejemplo">Ejemplo de informe</a>
         <a href="#como-trabajamos">Cómo trabajamos</a>
@@ -156,12 +161,27 @@ footer{background:#060A18}
       </p>
       <h1>¿Puede confiar en sus datos y en sus <span>modelos de IA</span>?</h1>
       <p class="bajada">Revisamos con evidencia si sus datos sirven para lo que quiere predecir y si un modelo merece usarse en decisiones reales. Le entregamos un informe en español que todo gerente entiende: qué está bien, qué preocupa y qué hacer.</p>
-      <a class="boton boton-principal" href="#piloto">Solicitar un piloto gratuito →</a>
+      <div class="acciones">
+        <a class="boton boton-principal" href="#piloto">Solicitar un piloto gratuito →</a>
+        <a class="boton boton-secundario" href="#video">Ver el video (2 min)</a>
+      </div>
     </div>
   </div>
 </header>
 
 <main>
+
+<section id="video" class="video seccion" aria-labelledby="titulo-video">
+  <div class="contenedor bloque">
+    <p class="antetitulo">Video</p>
+    <h2 id="titulo-video">AutoML Studio en 2 minutos</h2>
+    <video controls playsinline preload="none" width="1280" height="720" poster="/assets/video/automl-studio-v1.jpg" aria-label="Video de presentación de AutoML Studio">
+      <source src="/assets/video/automl-studio-v1.mp4" type="video/mp4">
+      <track kind="captions" src="/assets/video/automl-studio-v1.vtt" srclang="es" label="Español">
+      <a href="/assets/video/automl-studio-v1.mp4">Ver el video de AutoML Studio</a>
+    </video>
+  </div>
+</section>
 
 <section id="servicios" class="servicios seccion" aria-labelledby="titulo-servicios">
   <div class="contenedor bloque">
